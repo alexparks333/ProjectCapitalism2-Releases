@@ -3,6 +3,8 @@
 Downloads for the Project Capitalism 2 Minecraft mod. Grab the newest jar from
 **[Releases → Latest](../../releases/latest)**.
 
+**New player? Follow the step-by-step setup guide (mods, shaders, joining): https://alexparks333.github.io/ProjectCapitalism2-Releases/**
+
 ## What you need
 - **Minecraft: Java Edition** (Bedrock can't join)
 - **Minecraft 26.3** with **NeoForge 26.3.0.119**
