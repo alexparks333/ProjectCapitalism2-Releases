@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Capitalism setup guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4efe4,#16130f);--ink:light-dark(#1d1a16,#efe9dd);--card:light-dark(#fff,#221e18);--line:light-dark(#d8cfbd,#3a3328);--grass:#5c9e31;--grassd:#3f7a1f;--dirt:#7a5332;--dirtd:#5b3c22;--gold:#f5c518;--soft:light-dark(#6b6155,#b3a896)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Silkscreen,monospace;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,6vw,52px);color:#fff;text-shadow:3px 3px 0 #2b1b0e}
+h2{font-size:clamp(24px,4vw,34px)}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.in{max-width:900px;margin:0 auto}
+header{background:linear-gradient(#7cc4f4,#b9e2fb);padding:0;color:#fff}
+header .sky{padding:clamp(28px,5vw,60px) max(5vw,16px) 0;max-width:1000px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:end}
+header p{color:#14324a;font-weight:600;font-size:18px;max-width:34em}
+header .tag{display:inline-block;background:#14324a;color:#fff;font-family:Silkscreen,monospace;font-size:14px;padding:4px 10px;margin-bottom:14px}
+.ground{height:56px;background:linear-gradient(var(--grass) 0 18px,var(--grassd) 18px 24px,var(--dirt) 24px);background-size:100% 100%;position:relative}
+.ground::after{content:"";position:absolute;inset:24px 0 0;background:repeating-linear-gradient(90deg,transparent 0 22px,var(--dirtd) 22px 30px,transparent 30px 52px);opacity:.5}
+svg.scene{width:100%;height:auto;display:block}
+nav{position:sticky;top:0;z-index:5;background:var(--dirtd);color:#fff}
+nav .scroll{display:flex;gap:4px;max-width:900px;margin:0 auto;padding:8px max(5vw,16px);white-space:nowrap}
+nav a{text-decoration:none;font-family:Silkscreen,monospace;font-size:14px;padding:10px 12px;flex:none}
+nav a:hover,nav a:focus-visible{background:#ffffff22;outline:2px solid var(--gold)}
+@media(max-width:900px){nav{position:static}}
+.scroll{overflow-x:auto}
+section{border-bottom:6px solid var(--line)}
+.part{display:flex;gap:14px;align-items:center;margin-bottom:18px}
+.part b{font-family:Silkscreen,monospace;background:var(--grass);color:#fff;font-size:20px;min-width:48px;height:48px;display:grid;place-items:center;box-shadow:inset -4px -4px 0 var(--grassd)}
+.lead{color:var(--soft);margin:0 0 18px}
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:0;display:grid;gap:10px}
+ol.steps>li{counter-increment:s;background:var(--card);border:2px solid var(--line);padding:14px 16px 14px 60px;position:relative}
+ol.steps>li::before{content:counter(s);position:absolute;left:14px;top:12px;width:32px;height:32px;display:grid;place-items:center;background:var(--dirt);color:#fff;font-family:Silkscreen,monospace;font-size:16px}
+kbd,.ui{font-family:Figtree,sans-serif;font-weight:800;background:light-dark(#ece5d6,#2f2920);border:1px solid var(--line);padding:1px 6px;white-space:nowrap}
+.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin:18px 0}
+.file{background:var(--card);border:2px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:8px}
+.file h3{margin:0;font-size:18px}
+.file small{color:var(--soft);font-size:14px;overflow-wrap:anywhere}
+.file .opt{font-size:13px;font-weight:800;color:var(--grassd);font-family:Silkscreen,monospace}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;background:var(--grass);color:#fff;text-decoration:none;font-weight:800;box-shadow:inset -4px -4px 0 var(--grassd);margin-top:auto}
+.btn:hover{background:var(--grassd)}.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.note{border-left:6px solid var(--gold);background:light-dark(#fff8d9,#2b2410);padding:12px 16px;margin:16px 0}
+.warn{border-left-color:#d9412b;background:light-dark(#fde8e4,#2e1612)}
+.fix{display:grid;gap:10px}
+.fix div{background:var(--card);border:2px solid var(--line);padding:12px 16px}
+.fix strong{display:block}
+footer{background:var(--dirtd);color:#f1e6d6;font-size:15px}
+@media(max-width:700px){header .sky{grid-template-columns:1fr}header .art{max-width:340px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="sky">
+    <div>
+      <span class="tag">Player setup</span>
+      <h1>Project Capitalism: get set up</h1>
+      <p>About 20 minutes. You'll install CurseForge, make a profile, drop in 4 files, add shaders if you want them, then join the server.</p>
+    </div>
+    <div class="art">
+      <svg class="scene" viewBox="0 0 320 200" role="img" aria-label="A Minecraft-style chest holding four mod files">
+        <rect x="40" y="150" width="240" height="14" fill="#000" opacity=".15"/>
+        <rect x="60" y="70" width="200" height="86" fill="#a0682f"/>
+        <rect x="60" y="70" width="200" height="12" fill="#c4843f"/>
+        <rect x="60" y="112" width="200" height="6" fill="#5b3c22"/>
+        <rect x="60" y="70" width="6" height="86" fill="#5b3c22"/><rect x="254" y="70" width="6" height="86" fill="#5b3c22"/>
+        <rect x="150" y="104" width="20" height="22" fill="#d9d9d9"/><rect x="156" y="110" width="8" height="8" fill="#555"/>
+        <g font-family="Silkscreen,monospace" font-size="11" text-anchor="middle">
+          <rect x="70" y="18" width="42" height="52" fill="#f5c518"/><rect x="70" y="18" width="42" height="8" fill="#c99a00"/><text x="91" y="52" fill="#3a2a00">MOD</text>
+          <rect x="118" y="8" width="42" height="62" fill="#5c9e31"/><rect x="118" y="8" width="42" height="8" fill="#3f7a1f"/><text x="139" y="46" fill="#fff">VOICE</text>
+          <rect x="166" y="22" width="42" height="48" fill="#4aa3df"/><rect x="166" y="22" width="42" height="8" fill="#2d78ad"/><text x="187" y="54" fill="#fff">SOD</text>
+          <rect x="214" y="14" width="42" height="56" fill="#b45cd6"/><rect x="214" y="14" width="42" height="8" fill="#863fa3"/><text x="235" y="48" fill="#fff">IRIS</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <div class="ground"></div>
+</header>
+
+<nav><div class="scroll">
+  <a href="#before">Before</a><a href="#curseforge">1 CurseForge</a><a href="#profile">2 Profile</a><a href="#mods">3 Mods</a><a href="#shaders">4 Shaders</a><a href="#join">5 Join</a><a href="#help">Help</a>
+</div></nav>
+
+<section id="before" class="band"><div class="in">
+  <h2>Before you start</h2>
+  <ol class="steps" style="margin-top:18px">
+    <li>You need to <strong>own Minecraft: Java Edition</strong> on a Microsoft account. Bedrock, Xbox and phone versions can't join.</li>
+    <li>A <strong>Windows PC</strong> with at least <strong>8 GB of RAM</strong>, 16 GB if you want shaders.</li>
+    <li>Make sure Minecraft is closed before you start.</li>
+  </ol>
+</div></section>
+
+<section id="curseforge" class="band"><div class="in">
+  <div class="part"><b>1</b><h2>Install CurseForge</h2></div>
+  <p class="lead">CurseForge is a free launcher that runs modded Minecraft.</p>
+  <ol class="steps">
+    <li>Go to <a href="https://www.curseforge.com/download/app">curseforge.com/download/app</a> and download the app for <strong>Windows</strong>.</li>
+    <li>Run the installer and open CurseForge when it's done.</li>
+    <li>On the left, click the <strong>Minecraft</strong> icon (the grass block). If it asks where to install Minecraft, leave the default and click <span class="ui">Continue</span>.</li>
+  </ol>
+</div></section>
+
+<section id="profile" class="band"><div class="in">
+  <div class="part"><b>2</b><h2>Make the profile</h2></div>
+  <p class="lead">The version has to match the server exactly, or you won't be able to join.</p>
+  <ol class="steps">
+    <li>On the Minecraft page, click <span class="ui">My Modpacks</span>, then <span class="ui">Create Custom Profile</span> (the <span class="ui">+</span> button).</li>
+    <li>Name it <strong>Project Capitalism</strong>.</li>
+    <li>Game version: <strong>26.3</strong>.</li>
+    <li>Mod loader: <strong>NeoForge</strong>. Click the small arrow next to it and pick version <strong>26.3.0.119</strong>. If you don't see it, tick <strong>show beta</strong>.</li>
+    <li>Click <span class="ui">Create</span>.</li>
+    <li>Give the game more memory: click the <strong>gear</strong> at the bottom left, then <span class="ui">Minecraft</span>. Under <strong>Java Settings</strong>, set <strong>Allocated Memory</strong> to <strong>6144 MB</strong>, or <strong>8192 MB</strong> if your PC has 16 GB of RAM or more.</li>
+  </ol>
+</div></section>
+
+<section id="mods" class="band"><div class="in">
+  <div class="part"><b>3</b><h2>Add the mods</h2></div>
+  <p class="lead">Download these files. Each button downloads the file straight away. Don't open or unzip them.</p>
+  <div class="dl">
+    <div class="file"><span class="opt">Required</span><h3>Project Capitalism 2</h3><small>capitalism-0.1.2.jar</small>
+      <a class="btn" href="https://github.com/alexparks333/ProjectCapitalism2-Releases/releases/download/v0.1.2/capitalism-0.1.2.jar">Download</a></div>
+    <div class="file"><span class="opt">Required</span><h3>Simple Voice Chat</h3><small>voicechat-neoforge-2.6.27+26.3.jar</small>
+      <a class="btn" href="https://cdn.modrinth.com/data/9eGKb6K1/versions/qqFzNjgd/voicechat-neoforge-2.6.27%2B26.3.jar">Download</a></div>
+    <div class="file"><span class="opt">For shaders</span><h3>Sodium</h3><small>sodium-neoforge-0.9.3+mc26.3.jar</small>
+      <a class="btn" href="https://cdn.modrinth.com/data/AANobbMI/versions/2R9btaY6/sodium-neoforge-0.9.3%2Bmc26.3.jar">Download</a></div>
+    <div class="file"><span class="opt">For shaders</span><h3>Iris Shaders</h3><small>iris-neoforge-1.12.3+mc26.3.jar</small>
+      <a class="btn" href="https://cdn.modrinth.com/data/YL57xq9U/versions/FXnlSFOS/iris-neoforge-1.12.3%2Bmc26.3.jar">Download</a></div>
+  </div>
+  <p>Sodium also makes the game run faster, so it's worth adding even without shaders. If you add Iris, you must add Sodium too.</p>
+  <ol class="steps">
+    <li>In CurseForge, open your <strong>Project Capitalism</strong> profile.</li>
+    <li>Click the <strong>three dots ⋮</strong> next to the orange <span class="ui">Play</span> button and choose <span class="ui">Open Folder</span>.</li>
+    <li>Open the <strong>mods</strong> folder. If there isn't one, make a new folder called <code>mods</code>.</li>
+    <li>Drag the downloaded <strong>.jar</strong> files from your Downloads folder into <strong>mods</strong>.</li>
+  </ol>
+  <div class="note">CurseForge's list of mods may stay empty, because these files didn't come from its store. That's normal. They're still loaded.</div>
+</div></section>
+
+<section id="shaders" class="band"><div class="in">
+  <div class="part"><b>4</b><h2>Add shaders</h2></div>
+  <p class="lead">Optional. Shaders add real shadows, light and water. You need Sodium and Iris from step 3.</p>
+  <div class="dl">
+    <div class="file"><span class="opt">Shader pack</span><h3>Complementary Reimagined</h3><small>ComplementaryReimagined_r5.10.1.zip</small>
+      <a class="btn" href="https://cdn.modrinth.com/data/HVnmMxH1/versions/fokAwHpM/ComplementaryReimagined_r5.10.1.zip">Download</a></div>
+  </div>
+  <ol class="steps">
+    <li>Open the profile folder again (<strong>⋮</strong> → <span class="ui">Open Folder</span>).</li>
+    <li>Open the <strong>shaderpacks</strong> folder (make it if it's missing) and drag the <strong>.zip</strong> in. <strong>Don't unzip it.</strong></li>
+    <li>Start the game. Go to <span class="ui">Options</span> → <span class="ui">Video Settings</span> → <span class="ui">Shader Packs</span>.</li>
+    <li>Click <strong>ComplementaryReimagined</strong>, then <span class="ui">Apply</span>, then <span class="ui">Done</span>. The game may freeze for a few seconds while it loads.</li>
+  </ol>
+  <div class="note">Press <kbd>K</kbd> in game to turn shaders on and off. If it's choppy, go to <span class="ui">Shader Pack Settings</span> and set the <strong>Profile</strong> to Medium or Low.</div>
+</div></section>
+
+<section id="join" class="band"><div class="in">
+  <div class="part"><b>5</b><h2>Join the server</h2></div>
+  <ol class="steps">
+    <li>In CurseForge, click <span class="ui">Play</span> on the Project Capitalism profile. The first time, sign in with your Microsoft account.</li>
+    <li>Click <span class="ui">Multiplayer</span>, then <span class="ui">Add Server</span>.</li>
+    <li>Type any name, and for <strong>Server Address</strong> enter the address the server owner gives you. Click <span class="ui">Done</span>.</li>
+    <li>Double-click the server to join.</li>
+    <li>Voice chat: press <kbd>V</kbd> to open its settings and pick your microphone. Hold <kbd>Caps Lock</kbd> to talk.</li>
+  </ol>
+</div></section>
+
+<section id="help" class="band"><div class="in">
+  <h2>If something goes wrong</h2>
+  <div class="fix" style="margin-top:18px">
+    <div><strong>"Mod mismatch", or it won't let you join</strong>Your Project Capitalism file must be the same version as the server's. Check that there's only <em>one</em> <code>capitalism-…jar</code> in <strong>mods</strong>, and that it's the newest one.</div>
+    <div><strong>The game crashes on start</strong>Check the profile is NeoForge <strong>26.3.0.119</strong> on Minecraft <strong>26.3</strong>. Then take Iris and Sodium out of <strong>mods</strong> and try again. If that fixes it, tell the server owner.</div>
+    <div><strong>Very low frame rate</strong>Press <kbd>K</kbd> to turn shaders off, or pick a lower shader profile. Close Chrome and other heavy apps.</div>
+    <div><strong>Nobody can hear you</strong>Press <kbd>V</kbd> and check the right microphone is picked. Hold <kbd>Caps Lock</kbd> while you talk.</div>
+    <div><strong>A new version of the mod comes out</strong>Download the new <code>capitalism-…jar</code> from <a href="https://github.com/alexparks333/ProjectCapitalism2-Releases/releases/latest">the releases page</a>, delete the old one from <strong>mods</strong>, and put the new one in.</div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="in">Files above are the versions the server uses: Project Capitalism 0.1.2, Minecraft 26.3, NeoForge 26.3.0.119.</div></footer>
+</body>
+</html>
